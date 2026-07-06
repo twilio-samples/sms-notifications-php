@@ -1,6 +1,7 @@
 {
     "name": "mezzio/mezzio-skeleton",
     "description": "Laminas mezzio skeleton. Begin developing PSR-15 middleware applications in seconds!",
+    "minimum-stability": "dev",
     "type": "project",
     "license": "BSD-3-Clause",
     "keywords": [
@@ -51,22 +52,29 @@
         "laminas/laminas-component-installer": "^2.6 || ^3.5",
         "laminas/laminas-config-aggregator": "^1.18",
         "laminas/laminas-diactoros": "^3.8.0",
+        "laminas/laminas-servicemanager": "^3.22",
         "laminas/laminas-stdlib": "^3.21",
         "mezzio/mezzio": "^3.23.1",
-        "mezzio/mezzio-helpers": "^5.20",
-        "laminas/laminas-servicemanager": "^3.22",
         "mezzio/mezzio-fastroute": "^3.11.0",
-        "mezzio/mezzio-twigrenderer": "^2.15"
+        "mezzio/mezzio-helpers": "^5.20",
+        "mezzio/mezzio-twigrenderer": "^2.15",
+        "php-db/phpdb-sqlite": "^0.2.0",
+        "vlucas/phpdotenv": "^5.6@dev"
     },
     "require-dev": {
+        "codeception/codeception": "^5.3",
+        "codeception/module-asserts": "*",
+        "codeception/module-db": "dev-master",
+        "codeception/module-phpbrowser": "*",
+        "codeception/module-rest": "dev-master",
+        "filp/whoops": "^2.15.4",
         "laminas/laminas-coding-standard": "^3.1.0",
         "laminas/laminas-development-mode": "^3.14.0",
         "mezzio/mezzio-tooling": "^2.12.0",
         "phpunit/phpunit": "^11.5.42",
         "psalm/plugin-phpunit": "^0.19.5",
         "roave/security-advisories": "dev-master",
-        "vimeo/psalm": "^6.13.1",
-        "filp/whoops": "^2.15.4"
+        "vimeo/psalm": "^6.13.1"
     },
     "conflict": {
         "amphp/dns": "<2.4.0",
