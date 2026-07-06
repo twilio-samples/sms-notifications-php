@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App;
 
+use PhpDb\Adapter\AdapterAbstractServiceFactory;
+
 /**
  * The configuration provider for the App module
  *
@@ -36,6 +38,7 @@ class ConfigProvider
             ],
             'factories'  => [
                 Handler\CreatePropertiesHandler::class => Handler\CreatePropertiesHandlerFactory::class,
+                'Db\TestingAdapter'                    => AdapterAbstractServiceFactory::class,
             ],
         ];
     }
