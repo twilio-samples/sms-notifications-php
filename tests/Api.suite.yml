@@ -1,0 +1,16 @@
+actor: ApiTester
+suite_namespace: Tests\Api
+modules:
+  enabled:
+    - Db:
+        dsn: "sqlite:tests/Support/Data/database.sqlite3"
+        user: ""
+        password: ""
+        dump: "tests/Support/Data/dump.sql"
+        populate: true
+        cleanup: true
+        populator: "sqlite3 tests/Support/Data/database.sqlite3 < $dump"
+    - REST:
+        url: http://localhost:8080
+        depends: PhpBrowser
+        part: Json
