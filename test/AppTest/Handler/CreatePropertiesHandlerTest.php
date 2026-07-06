@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace AppTest\Handler;
 
-use App\Handler\HomePageHandler;
+use App\Handler\CreatePropertiesHandler;
 use Laminas\Diactoros\Response\HtmlResponse;
 use Laminas\Diactoros\Response\JsonResponse;
 use Mezzio\Router\RouterInterface;
@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
-final class HomePageHandlerTest extends TestCase
+final class CreatePropertiesHandlerTest extends TestCase
 {
     private ContainerInterface&MockObject $container;
     private RouterInterface&MockObject $router;
@@ -27,7 +27,7 @@ final class HomePageHandlerTest extends TestCase
 
     public function testReturnsJsonResponseWhenNoTemplateRendererProvided(): void
     {
-        $homePage = new HomePageHandler(
+        $homePage = new CreatePropertiesHandler(
             $this->container::class,
             $this->router,
             null
@@ -48,7 +48,7 @@ final class HomePageHandlerTest extends TestCase
             ->with('app::home-page', $this->isArray())
             ->willReturn('');
 
-        $homePage = new HomePageHandler(
+        $homePage = new CreatePropertiesHandler(
             $this->container::class,
             $this->router,
             $renderer
